@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
+import { Router, provideRouter } from '@angular/router';
 import { MessageService } from 'primeng/api';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { Inventory } from './inventory';
 import { ProductService, InventoryService, InventoryTransactionService } from '@shared';
@@ -30,6 +31,7 @@ describe('Inventory', () => {
       imports: [Inventory],
       providers: [
         provideHttpClient(),
+        provideRouter([]),
         MessageService,
         { provide: ProductService, useValue: mockProductService },
         { provide: InventoryService, useValue: mockInventoryService },
@@ -59,5 +61,36 @@ describe('Inventory', () => {
 
     component.loadData(0, 10, true);
     expect(mockInventoryService.findAllPage).toHaveBeenCalledTimes(2);
+  });
+
+  it('should offer product registration when the catalog is empty', () => {
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    component.onOpenTransaction();
+
+    expect(component.productSelectEmptyMessage()).toBe('Nenhum produto cadastrado.');
+    expect(component.productSelectEmptyActionLabel()).toBe('Cadastrar produto');
+
+    component.onProductSelectEmptyAction();
+
+    expect(component.transactionDialogVisible()).toBe(false);
+    expect(navigate).toHaveBeenCalledWith(['/products']);
+  });
+
+  it('should offer a retry instead of claiming there are no products after a load error', () => {
+    mockProductService.findAll.mockReturnValueOnce(
+      throwError(() => new Error('Product service unavailable'))
+    );
+
+    component.onOpenTransaction();
+
+    expect(component.productSelectEmptyMessage()).toBe('Não foi possível carregar os produtos.');
+    expect(component.productSelectEmptyActionLabel()).toBe('Tentar novamente');
+
+    component.onProductSelectEmptyAction();
+
+    expect(mockProductService.findAll).toHaveBeenCalledTimes(2);
+    expect(component.productSelectEmptyActionLabel()).toBe('Cadastrar produto');
   });
 });

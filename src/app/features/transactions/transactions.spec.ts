@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
+import { Router, provideRouter } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
@@ -31,6 +32,7 @@ describe('Transactions', () => {
       imports: [Transactions],
       providers: [
         provideHttpClient(),
+        provideRouter([]),
         MessageService,
         { provide: InventoryTransactionService, useValue: mockTransactionService },
         { provide: ProductService, useValue: mockProductService },
@@ -68,5 +70,20 @@ describe('Transactions', () => {
     // Calling with force = true should trigger it
     component.loadData(0, 10, true);
     expect(transactionService.findAllPage).toHaveBeenCalledTimes(2);
+  });
+
+  it('should offer product registration when the catalog is empty', () => {
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    component.onOpenTransaction();
+
+    expect(component.productSelectEmptyMessage()).toBe('Nenhum produto cadastrado.');
+    expect(component.productSelectEmptyActionLabel()).toBe('Cadastrar produto');
+
+    component.onProductSelectEmptyAction();
+
+    expect(component.transactionDialogVisible()).toBe(false);
+    expect(navigate).toHaveBeenCalledWith(['/products']);
   });
 });

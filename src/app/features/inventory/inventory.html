@@ -177,6 +177,12 @@
         placeholder="Selecione um produto do estoque..."
         [filter]="true"
         [required]="true"
+        [loading]="productSelectLoading()"
+        [emptyMessage]="productSelectEmptyMessage()"
+        emptyFilterMessage="Nenhum produto encontrado. Tente outro termo."
+        [emptyActionLabel]="productSelectEmptyActionLabel()"
+        [emptyActionIcon]="productSelectEmptyActionIcon()"
+        (emptyAction)="onProductSelectEmptyAction()"
       />
 
       @if (selectedInventoryItem(); as item) {

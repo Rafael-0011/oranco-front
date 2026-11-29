@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { CommonModule, CurrencyPipe, DecimalPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import {
   ProductDTO,
@@ -64,6 +65,7 @@ import {
 })
 export class Inventory implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
   private readonly productService = inject(ProductService);
   private readonly inventoryService = inject(InventoryService);
   private readonly transactionService = inject(InventoryTransactionService);
@@ -82,6 +84,7 @@ export class Inventory implements OnInit {
   readonly selectedProdId = signal<number | null>(null);
 
   readonly productsList = signal<ProductDTO[]>([]);
+  readonly productOptionsState = signal<'idle' | 'loading' | 'loaded' | 'error'>('idle');
   readonly inventoryList = signal<InventoryResDTO[]>([]);
   readonly inventoryViewList = signal<InventoryItemView[]>([]);
 
@@ -125,6 +128,23 @@ export class Inventory implements OnInit {
       label: `${p.name || 'Produto sem nome'} (${p.barcode || 'S/N'}) - ${p.unitOfMeasure || 'UN'}`,
       value: p.id!
     }))
+  );
+
+  readonly productSelectLoading = computed(() => this.productOptionsState() === 'loading');
+  readonly productSelectEmptyMessage = computed(() => {
+    const state = this.productOptionsState();
+    if (state === 'loading' || state === 'idle') return 'Carregando produtos...';
+    if (state === 'error') return 'Não foi possível carregar os produtos.';
+    return 'Nenhum produto cadastrado.';
+  });
+  readonly productSelectEmptyActionLabel = computed(() => {
+    const state = this.productOptionsState();
+    if (state === 'error') return 'Tentar novamente';
+    if (state === 'loaded' && this.productsList().length === 0) return 'Cadastrar produto';
+    return '';
+  });
+  readonly productSelectEmptyActionIcon = computed(() =>
+    this.productOptionsState() === 'error' ? 'pi pi-refresh' : 'pi pi-plus'
   );
 
   readonly selectedInventoryItem = computed<InventoryItemView | undefined>(() => {
@@ -200,14 +220,7 @@ export class Inventory implements OnInit {
   }
 
   onOpenTransaction(event: { productId?: number; type?: TransactionType } = {}): void {
-    // Carrega produtos sob demanda exclusivamente para o select do modal (apenas se ainda não carregou)
-    if (this.productsList().length === 0) {
-      this.productService.findAll().subscribe({
-        next: (prods) => {
-          this.productsList.set(toProductViewList(prods || []));
-        }
-      });
-    }
+    this.loadProductOptions();
 
     const type = event.type || TransactionType.INFLOW;
     const prodId = event.productId ?? null;
@@ -230,6 +243,35 @@ export class Inventory implements OnInit {
     }
 
     this.transactionDialogVisible.set(true);
+  }
+
+  onProductSelectEmptyAction(): void {
+    if (this.productOptionsState() === 'error') {
+      this.loadProductOptions();
+      return;
+    }
+
+    if (this.productOptionsState() === 'loaded' && this.productsList().length === 0) {
+      this.transactionDialogVisible.set(false);
+      void this.router.navigate(['/products']);
+    }
+  }
+
+  private loadProductOptions(): void {
+    const state = this.productOptionsState();
+    if (state === 'loaded' || state === 'loading') return;
+
+    this.productOptionsState.set('loading');
+    this.productService.findAll().subscribe({
+      next: (prods) => {
+        this.productsList.set(toProductViewList(prods || []));
+        this.productOptionsState.set('loaded');
+      },
+      error: (err) => {
+        console.error('Erro ao carregar produtos para movimentação:', err);
+        this.productOptionsState.set('error');
+      }
+    });
   }
 
   onQuickAction(item: InventoryItemView, type: TransactionType): void {
