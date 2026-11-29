@@ -1,0 +1,116 @@
+<div class="page-wrapper">
+
+  <!-- Cabeçalho da Página -->
+  <div class="page-header">
+    <div class="page-header-top">
+      <span class="page-badge">RELATÓRIOS</span>
+    </div>
+    <h1 class="page-title">Central de Relatórios</h1>
+    <p class="page-subtitle">
+      Gere relatórios analíticos com base nos dados de estoque e movimentações registrados no sistema.
+    </p>
+  </div>
+
+  <!-- Grid de Cards de Relatório -->
+  <section class="reports-section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Relatórios Disponíveis</h2>
+        <p class="section-subtitle">Selecione um relatório para configurar os parâmetros e exportar em PDF.</p>
+      </div>
+    </div>
+
+    <div class="report-cards-list">
+      @for (card of reportCards; track card.id) {
+        <div class="report-card">
+          <div class="report-card-icon">
+            <i [class]="'pi ' + card.icon"></i>
+          </div>
+          <div class="report-card-body">
+            <h3 class="report-card-title">{{ card.title }}</h3>
+            <p class="report-card-desc">{{ card.description }}</p>
+          </div>
+          <div class="report-card-action">
+            <app-button
+              label="Gerar Relatório"
+              icon="pi pi-file-pdf"
+              (clicked)="openReport(card)"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+</div>
+
+<!-- Dialog: Selecionar Período -->
+<app-dialog
+  [(visible)]="periodDialogVisible"
+  title="Selecionar Período"
+  subtitle="Informe o intervalo de datas para geração do relatório"
+  icon="pi-calendar"
+  width="28rem"
+>
+  <form [formGroup]="periodForm" class="period-form">
+    <app-form-field
+      label="Data Início"
+      forId="dataInicio"
+      [required]="true"
+      [error]="fieldError('dataInicio')"
+    >
+      <input
+        pInputText fluid
+        id="dataInicio"
+        type="text"
+        inputmode="numeric"
+        placeholder="DD/MM/AAAA"
+        maxlength="10"
+        formControlName="dataInicio"
+        (input)="applyDateMask($event, 'dataInicio')"
+        autocomplete="off"
+      />
+    </app-form-field>
+
+    <app-form-field
+      label="Data Fim"
+      forId="dataFim"
+      [required]="true"
+      [error]="fieldError('dataFim')"
+    >
+      <input
+        pInputText fluid
+        id="dataFim"
+        type="text"
+        inputmode="numeric"
+        placeholder="DD/MM/AAAA"
+        maxlength="10"
+        formControlName="dataFim"
+        (input)="applyDateMask($event, 'dataFim')"
+        autocomplete="off"
+      />
+    </app-form-field>
+  </form>
+
+  <div dialogFooter class="dialog-actions">
+    <app-button
+      label="Cancelar"
+      variant="secondary"
+      appearance="outlined"
+      (clicked)="periodDialogVisible.set(false)"
+    />
+    <app-button
+      label="Gerar PDF"
+      icon="pi pi-download"
+      [loading]="loading()"
+      (clicked)="generateReport()"
+    />
+  </div>
+</app-dialog>
+
+<!-- Dialog: Erro -->
+<app-error-dialog
+  [(visible)]="errorDialogVisible"
+  [error]="currentError()"
+  [fallbackMessage]="errorFallbackMessage()"
+/>

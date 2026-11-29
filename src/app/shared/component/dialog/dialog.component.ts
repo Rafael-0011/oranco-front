@@ -79,6 +79,24 @@ import { DialogModule } from 'primeng/dialog';
       justify-content: flex-end;
       gap: 0.5rem;
     }
+
+    @media (max-width: 767px) {
+      .head-title { font-size: 0.9375rem; }
+      .head-sub { font-size: 0.75rem; }
+      .head-icon { width: 2rem; height: 2rem; font-size: 0.875rem; }
+      .footer {
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+      }
+      .footer ::ng-deep app-button {
+        display: block;
+        width: 100%;
+      }
+      .footer ::ng-deep .p-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
   `,
 })
 export class DialogComponent {

@@ -19,7 +19,14 @@ import { InputIconModule } from 'primeng/inputicon';
       />
     </p-iconfield>
   `,
-  styles: `:host { display: inline-block; } input { min-width: 18rem; max-width: 100%; }`,
+  styles: `
+    :host { display: inline-block; width: auto; }
+    input { min-width: 18rem; max-width: 100%; }
+    @media (max-width: 767px) {
+      :host { display: block; width: 100%; }
+      input { min-width: unset; width: 100%; }
+    }
+  `,
 })
 export class SearchBoxComponent {
   readonly placeholder = input<string>('Buscar...');

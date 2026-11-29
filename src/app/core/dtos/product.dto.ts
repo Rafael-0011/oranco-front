@@ -13,9 +13,9 @@ export interface ProductReqDTO {
 export interface ProductResDTO {
   id?: number;
   name?: string;
-  barcode?: string;
-  description?: string;
-  unitOfMeasure?: UnitOfMeasure | UnitOfMeasureType | UnitOfMeasureEnum;
+  barcode?: string | null;
+  description?: string | null;
+  unitOfMeasure?: UnitOfMeasure | UnitOfMeasureType | UnitOfMeasureEnum | null;
   createdAt?: string;
   inventoryMinimum?: number;
 }

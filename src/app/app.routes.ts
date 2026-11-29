@@ -25,6 +25,12 @@ export const routes: Routes = [
     title: 'Histórico de Transações & CMV | Oranco'
   },
   {
+    path: 'reports',
+    loadComponent: () =>
+      import('./features/reports/reports').then((m) => m.Reports),
+    title: 'Central de Relatórios | Oranco'
+  },
+  {
     path: '**',
     redirectTo: 'inventory'
   }

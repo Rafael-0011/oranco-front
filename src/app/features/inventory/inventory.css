@@ -94,7 +94,7 @@
 }
 
 /* ========================================================
-   Ações Rápidas de Estoque (Entrada / Saída - Features Old)
+   Ações Rápidas de Estoque (Entrada / Saída)
    ======================================================== */
 .action-buttons {
   display: flex;
@@ -146,6 +146,78 @@
   cursor: not-allowed;
 }
 
+/* ================================================================
+   RESPONSIVE — Inventário
+   ================================================================ */
 
+/* Tablet Paisagem (1024px – 1279px) */
+@media (max-width: 1279px) {
+  .inventory-page-wrapper {
+    padding: 1.5rem 1.5rem;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+}
 
+/* Tablet Retrato (768px – 1023px) */
+@media (max-width: 1023px) {
+  .inventory-page-wrapper {
+    padding: 1.25rem 1.25rem;
+  }
+  .page-title {
+    font-size: 1.5rem;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+}
 
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  .inventory-page-wrapper {
+    padding: 1rem;
+  }
+  .page-header {
+    margin-bottom: 1.25rem;
+  }
+  .page-title {
+    font-size: 1.3rem;
+  }
+  .page-desc {
+    font-size: 0.8125rem;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .quick-action-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Mobile Pequeno (< 480px) */
+@media (max-width: 480px) {
+  .inventory-page-wrapper {
+    padding: 0.75rem;
+  }
+  .page-title {
+    font-size: 1.15rem;
+  }
+  .badge-tag {
+    font-size: 0.6875rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+  }
+  .stock-number {
+    font-size: 0.8125rem;
+  }
+}

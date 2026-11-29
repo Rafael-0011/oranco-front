@@ -18,7 +18,7 @@ import {
 ## Input / Select (funcionam com formControlName, formControl e ngModel)
 ```html
 <form [formGroup]="form">
-  <app-input label="Nome do produto" formControlName="name" required placeholder="Ex: Parafuso" />
+  <app-input label="Nome do produto" formControlName="name" required placeholder="Ex: Arroz Branco" />
   <app-input label="Preço" type="number" formControlName="price" icon="pi pi-dollar" />
   <app-select label="Unidade" formControlName="unit" [options]="unitOptions" required />
 </form>

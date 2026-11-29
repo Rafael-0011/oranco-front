@@ -15,21 +15,56 @@
         </div>
       </div>
 
-      <nav class="navbar-nav">
-        <a routerLink="/inventory" routerLinkActive="active-link" class="nav-link">
+      <!-- Botão Hamburger (Mobile) -->
+      <button
+        type="button"
+        class="hamburger-btn"
+        [class.is-open]="mobileMenuOpen()"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="primary-navigation"
+        [attr.aria-label]="mobileMenuOpen() ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
+        (keydown.escape)="closeMenu()"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav
+        id="primary-navigation"
+        class="navbar-nav"
+        [class.nav-open]="mobileMenuOpen()"
+        aria-label="Navegação principal"
+        (keydown.escape)="closeMenu()"
+      >
+        <a routerLink="/inventory" routerLinkActive="active-link" class="nav-link" (click)="closeMenu()">
           <i class="pi pi-table"></i>
           <span>Inventário</span>
         </a>
 
-        <a routerLink="/products" routerLinkActive="active-link" class="nav-link">
+        <a routerLink="/products" routerLinkActive="active-link" class="nav-link" (click)="closeMenu()">
           <i class="pi pi-box"></i>
           <span>Produtos</span>
         </a>
 
-        <a routerLink="/transactions" routerLinkActive="active-link" class="nav-link">
+        <a routerLink="/transactions" routerLinkActive="active-link" class="nav-link" (click)="closeMenu()">
           <i class="pi pi-arrow-right-arrow-left"></i>
           <span>Transações & CMV</span>
         </a>
+
+        <a routerLink="/reports" routerLinkActive="active-link" class="nav-link" (click)="closeMenu()">
+          <i class="pi pi-file-pdf"></i>
+          <span>Relatórios</span>
+        </a>
+
+        <!-- Status indicator dentro do menu mobile -->
+        <div class="navbar-user-mobile">
+          <span class="status-indicator">
+            <span class="pulse-dot"></span>
+            Conectado ao Backend
+          </span>
+        </div>
       </nav>
 
       <div class="navbar-user">
@@ -39,6 +74,10 @@
         </span>
       </div>
     </div>
+
+    @if (mobileMenuOpen()) {
+      <div class="nav-overlay" (click)="closeMenu()"></div>
+    }
   </header>
 
   <!-- Conteúdo Principal Dinâmico -->
