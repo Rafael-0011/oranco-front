@@ -1148,3 +1148,80 @@ button.p-button:not(.p-button-text):not(.p-button-outlined):hover {
     gap: 0.75rem;
   }
 }
+
+/* Toasts ficam abaixo da navbar e usam superfície opaca para manter contraste. */
+.p-toast {
+  width: min(22rem, calc(100vw - 2rem)) !important;
+  z-index: 1200 !important;
+}
+
+.p-toast-top-right {
+  top: 5rem !important;
+  right: 1rem !important;
+}
+
+.p-toast .p-toast-message {
+  color: var(--text-main) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--surface-border) !important;
+  border-inline-start: 4px solid var(--primary-blue) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.p-toast .p-toast-message-success {
+  border-inline-start-color: var(--success-emerald) !important;
+}
+
+.p-toast .p-toast-message-error {
+  border-inline-start-color: var(--error-red) !important;
+}
+
+.p-toast .p-toast-message-warn {
+  border-inline-start-color: var(--warning-amber) !important;
+}
+
+.p-toast .p-toast-message-content {
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 2.75rem 1rem 1rem !important;
+}
+
+.p-toast .p-toast-summary {
+  color: var(--text-main) !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.p-toast .p-toast-detail {
+  color: #475569 !important;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.p-toast .p-toast-close-button {
+  color: var(--text-muted) !important;
+  inset-inline-end: 0.65rem;
+  top: 0.65rem;
+}
+
+.p-toast .p-toast-close-button:hover {
+  background: var(--surface-hover) !important;
+  color: var(--text-main) !important;
+}
+
+@media (max-width: 480px) {
+  .p-toast {
+    width: calc(100vw - 1.5rem) !important;
+    max-width: 22rem !important;
+  }
+
+  .p-toast-top-right {
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    top: 4.5rem !important;
+  }
+}
