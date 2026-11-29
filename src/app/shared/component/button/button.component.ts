@@ -51,9 +51,7 @@ export class ButtonComponent {
 
   readonly clicked = output<MouseEvent>();
 
-  protected readonly severity = computed(() =>
-    this.variant() === 'primary' ? undefined : this.variant(),
-  );
+  protected readonly severity = computed(() => this.variant());
   protected readonly primeSize = computed(() =>
     this.size() === 'small' ? 'small' : this.size() === 'large' ? 'large' : undefined,
   );

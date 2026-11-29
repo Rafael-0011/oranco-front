@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ProductService } from './product.service';
 import { environment } from '@env';
-import { ProductDTO } from '../../core/dtos/product.dto';
+import { ProductDTO, ProductReqDTO } from '../../core/dtos/product.dto';
 import { UnitOfMeasure } from '../../core/enums/unit-of-measure.enum';
 
 describe('ProductService', () => {
@@ -80,7 +80,7 @@ describe('ProductService', () => {
   });
 
   it('should create product', () => {
-    const newProduct: ProductDTO = { name: 'Novo Produto', unitOfMeasure: UnitOfMeasure.L };
+    const newProduct: ProductReqDTO = { name: 'Novo Produto', unitOfMeasure: UnitOfMeasure.L };
 
     service.create(newProduct).subscribe();
 
@@ -91,7 +91,7 @@ describe('ProductService', () => {
   });
 
   it('should update product', () => {
-    const updatedProduct: ProductDTO = { id: 1, name: 'Produto Atualizado' };
+    const updatedProduct: ProductReqDTO = { id: 1, name: 'Produto Atualizado' };
 
     service.update(1, updatedProduct).subscribe();
 

@@ -44,7 +44,7 @@
 }
 
 /* ========================================================
-   Badges de Tipo de Movimentação (Features Old Style)
+   Badges de Tipo de Movimentação
    ======================================================== */
 .type-badge {
   display: inline-flex;
@@ -76,6 +76,57 @@
   border: 1px solid #fecaca;
 }
 
+/* ================================================================
+   RESPONSIVE — Transações
+   ================================================================ */
 
+/* Tablet Paisagem (1024px – 1279px) */
+@media (max-width: 1279px) {
+  .transactions-page-wrapper {
+    padding: 1.5rem 1.5rem;
+  }
+}
 
+/* Tablet Retrato (768px – 1023px) */
+@media (max-width: 1023px) {
+  .transactions-page-wrapper {
+    padding: 1.25rem 1.25rem;
+  }
+  .page-title {
+    font-size: 1.5rem;
+  }
+}
 
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  .transactions-page-wrapper {
+    padding: 1rem;
+  }
+  .page-header {
+    margin-bottom: 1.25rem;
+  }
+  .page-title {
+    font-size: 1.3rem;
+  }
+  .page-desc {
+    font-size: 0.8125rem;
+  }
+  .type-badge {
+    font-size: 0.6875rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
+/* Mobile Pequeno (< 480px) */
+@media (max-width: 480px) {
+  .transactions-page-wrapper {
+    padding: 0.75rem;
+  }
+  .page-title {
+    font-size: 1.15rem;
+  }
+  .badge-tag {
+    font-size: 0.6875rem;
+    padding: 0.2rem 0.5rem;
+  }
+}

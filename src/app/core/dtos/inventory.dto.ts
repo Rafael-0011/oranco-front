@@ -13,8 +13,8 @@ export interface InventoryResDTO {
   id?: number;
   productId?: number;
   name?: string;
-  barcode?: string;
-  unitOfMeasure?: UnitOfMeasure | UnitOfMeasureType | UnitOfMeasureEnum;
+  barcode?: string | null;
+  unitOfMeasure?: UnitOfMeasure | UnitOfMeasureType | UnitOfMeasureEnum | null;
   currentQuantity?: number;
   currentAverageCost?: number;
   inventoryMinimum?: number;

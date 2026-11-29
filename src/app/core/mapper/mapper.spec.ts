@@ -84,6 +84,20 @@ describe('Core Mappers', () => {
       expect(list.length).toBe(1);
       expect(list[0].name).toBe('Prod 1');
     });
+
+    it('should not invent optional metadata when the API returns missing values', () => {
+      const product = toProductView({
+        id: 11,
+        name: 'Produto real',
+        barcode: null,
+        description: ' string ',
+        unitOfMeasure: null
+      });
+
+      expect(product.barcode).toBeUndefined();
+      expect(product.description).toBeUndefined();
+      expect(product.unitOfMeasure).toBeUndefined();
+    });
   });
 });
 

@@ -32,9 +32,9 @@ export type KpiFormat = 'text' | 'number' | 'currency';
   styles: `
     :host { display: block; }
     .kpi { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-    .info { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+    .info { display: flex; flex-direction: column; gap: .25rem; min-width: 0; overflow: hidden; }
     .label { font-size: .8125rem; color: var(--text-color-secondary, #64748b); }
-    .value { font-size: 1.75rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .value { font-size: 1.75rem; line-height: 1.15; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
     .subtext { font-size: .8125rem; color: var(--text-color-secondary, #64748b); }
     .icon { flex: none; width: 2.75rem; height: 2.75rem; border-radius: .75rem; display: grid; place-items: center; font-size: 1.15rem; }
     .icon[data-tone='blue']    { background: #dbeafe; color: #1d4ed8; }
@@ -42,6 +42,18 @@ export type KpiFormat = 'text' | 'number' | 'currency';
     .icon[data-tone='emerald'] { background: #d1fae5; color: #047857; }
     .icon[data-tone='amber']   { background: #fef3c7; color: #b45309; }
     .icon[data-tone='red']     { background: #fee2e2; color: #b91c1c; }
+
+    @media (max-width: 767px) {
+      .value { font-size: 1.35rem; }
+      .label { font-size: .75rem; }
+      .subtext { font-size: .75rem; }
+      .icon { width: 2.25rem; height: 2.25rem; font-size: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .value { font-size: 1.15rem; }
+      .kpi { gap: .5rem; }
+      .icon { width: 2rem; height: 2rem; font-size: .875rem; border-radius: .5rem; }
+    }
   `,
 })
 export class KpiCardComponent {

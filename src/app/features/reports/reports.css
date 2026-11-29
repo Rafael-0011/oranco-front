@@ -1,0 +1,242 @@
+.page-wrapper {
+  padding: 1.75rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   Cabeçalho da Página
+   ========================================================= */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary-blue, #3b82f6);
+  background: #eff6ff;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  border: 1px solid #dbeafe;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.page-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--primary-deep, #0f172a);
+  margin: 0 0 0.4rem 0;
+  letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+  font-size: 0.9375rem;
+  color: var(--text-muted, #64748b);
+  margin: 0;
+  max-width: 56rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   Seção de Relatórios
+   ========================================================= */
+.reports-section {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+}
+
+.section-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--primary-deep, #0f172a);
+  margin: 0 0 0.25rem 0;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted, #64748b);
+  margin: 0;
+}
+
+/* =========================================================
+   Cards de Relatório (layout horizontal)
+   ========================================================= */
+.report-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.report-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 0.75rem;
+  background: var(--surface-light, #f8fafc);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.report-card:hover {
+  border-color: var(--primary-blue, #3b82f6);
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.1);
+}
+
+.report-card-icon {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  display: grid;
+  place-items: center;
+  color: var(--primary-blue, #3b82f6);
+  font-size: 1.25rem;
+}
+
+.report-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-deep, #0f172a);
+  margin: 0 0 0.25rem 0;
+}
+
+.report-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted, #64748b);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.report-card-action {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Dialog: Formulário de Período
+   ========================================================= */
+.period-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem 0 0.25rem 0;
+}
+
+/* ================================================================
+   RESPONSIVE — Relatórios
+   ================================================================ */
+
+/* Tablet Paisagem (1024px – 1279px) */
+@media (max-width: 1279px) {
+  .page-wrapper {
+    padding: 1.5rem 1.5rem;
+  }
+}
+
+/* Tablet Retrato (768px – 1023px) */
+@media (max-width: 1023px) {
+  .page-wrapper {
+    padding: 1.25rem 1.25rem;
+  }
+  .page-title {
+    font-size: 1.5rem;
+  }
+  .reports-section {
+    padding: 1.25rem;
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  .page-wrapper {
+    padding: 1rem;
+  }
+  .page-header {
+    margin-bottom: 1.25rem;
+  }
+  .page-title {
+    font-size: 1.3rem;
+  }
+  .page-subtitle {
+    font-size: 0.8125rem;
+  }
+  .reports-section {
+    padding: 1rem;
+    border-radius: 0.75rem;
+  }
+  .section-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+  .report-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.875rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  .report-card-icon {
+    margin: 0 auto;
+  }
+  .report-card-action {
+    width: 100%;
+  }
+  .report-card-action app-button {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* Mobile Pequeno (< 480px) */
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 0.75rem;
+  }
+  .page-title {
+    font-size: 1.15rem;
+  }
+  .page-badge {
+    font-size: 0.6875rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .section-title {
+    font-size: 0.9375rem;
+  }
+  .section-subtitle {
+    font-size: 0.75rem;
+  }
+  .report-card {
+    padding: 0.875rem;
+  }
+  .report-card-title {
+    font-size: 0.9375rem;
+  }
+  .report-card-desc {
+    font-size: 0.8125rem;
+  }
+}
